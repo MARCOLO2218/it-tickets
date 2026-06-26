@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tickets IT</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <strong class="brand">Tickets IT</strong>
+        <nav>
+          <a class="active" href="/">Dashboard</a>
+          <a href="/">Tickets</a>
+          <a href="/">Equipo</a>
+          <a href="/">Seguridad</a>
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Mesa de ayuda interna</p>
+            <h1>Control de solicitudes IT</h1>
+          </div>
+          <button type="button">Nuevo ticket</button>
+        </header>
+
+        <section class="metrics">
+          <article>
+            <p>Abiertos</p>
+            <strong>{{ open_count }}</strong>
+          </article>
+          <article>
+            <p>En progreso</p>
+            <strong>{{ progress_count }}</strong>
+          </article>
+          <article>
+            <p>Pendientes</p>
+            <strong>{{ waiting_count }}</strong>
+          </article>
+          <article>
+            <p>Tecnicos activos</p>
+            <strong>{{ users|length }}</strong>
+          </article>
+        </section>
+
+        <section class="grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Cola operativa</p>
+                <h2>Tickets recientes</h2>
+              </div>
+            </div>
+
+            <div class="ticket-list">
+              {% for ticket in tickets %}
+                <section class="ticket-row">
+                  <div>
+                    <span class="code">{{ ticket.code }}</span>
+                    <h3>{{ ticket.title }}</h3>
+                    <p>{{ ticket.category.name }} - {{ ticket.requester.name }}</p>
+                  </div>
+                  <div class="ticket-meta">
+                    <span>{{ ticket.priority.value }}</span>
+                    <span>{{ ticket.status.value }}</span>
+                    <strong>{{ ticket.assignee.name if ticket.assignee else "Sin asignar" }}</strong>
+                  </div>
+                </section>
+              {% endfor %}
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Asignacion por carga</p>
+                <h2>Equipo tecnico</h2>
+              </div>
+            </div>
+
+            <div class="member-list">
+              {% for user in users %}
+                <section class="member-row">
+                  <div>
+                    <h3>{{ user.name }}</h3>
+                    <p>{{ user.specialty }}</p>
+                  </div>
+                  <span>Activo</span>
+                </section>
+              {% endfor %}
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
